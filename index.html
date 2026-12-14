@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<!--
+  HOW TO ADD OR SWAP A PROJECT VIDEO
+  1. Put the MP4 file in the videos/ folder next to this file (e.g. videos/volterra-desktop.mp4).
+  2. Find that project's <video src="videos/...mp4"> tag below and change the src to your file name.
+  Videos load only when they scroll near the screen. If a file is missing or can't play, the slot shows
+  the branded placeholder (logo, project name, "View live site" button) from data-label / data-url on its <div class="scr">.
+  Tip: keep each MP4 under ~10 MB, H.264, no audio.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gabriel Rodriguez | GoHighLevel Specialist</title>
+<meta name="claude:search" content="Premium portfolio website for a GoHighLevel specialist. A scroll-driven 3D particle cloud re-forms into a new shape for each section, ending as the logo. A 3D stack of glass layers (website, funnel, CRM pipeline, workflows, calendar, AI) separates as you scroll, then case studies with device frames that play screen recordings, an onboarding SOP timeline, custom web apps, service packages, a lead-leak self-check, FAQ and a contact form with booking. Dark navy with a blue-to-teal gradient taken from the logo.">
+<meta name="description" content="Gabriel Rodriguez builds GoHighLevel websites, funnels, CRM pipelines and SMS/email workflow automations for service businesses.">
+<meta name="theme-color" content="#050818">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gabriel Rodriguez | GoHighLevel Specialist">
+<meta property="og:description" content="GoHighLevel websites, funnels, CRM pipelines and SMS/email automations that turn new leads into booked clients.">
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Gabriel Rodriguez, GoHighLevel Specialist","description":"GoHighLevel websites, funnels, CRM pipelines and workflow automation for service businesses.","email":"gabriel.rodrigueztoto@gmail.com","telephone":"+639304969165","contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+639304969165","url":"https://wa.me/639304969165"},"address":{"@type":"PostalAddress","addressLocality":"Antipolo City","addressRegion":"Rizal","addressCountry":"PH"},"sameAs":["https://www.linkedin.com/in/gabriel-rodriguez-5285b2349/","https://www.facebook.com/gabriel.rodriguez.779","https://www.instagram.com/gabored_/"]}</script>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="pre"><img src="assets/logo.png" alt=""><i><b id="preBar"></b></i></div>
+<div class="prog" id="prog"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"><span id="curL"></span></div><div class="cur-dot" id="curD" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence id="liqT" type="fractalNoise" baseFrequency="0.008 0.018" numOctaves="2" seed="4" result="n"/><feDisplacementMap id="liqD" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top"><img src="assets/logo.png" alt="Gabriel Rodriguez logo"><span>Gabriel Rodriguez</span></a>
+  <ul id="navl">
+    <li><a href="#volterra">Work</a></li><li><a href="#services">Packages</a></li><li><a href="#leak">Lead check</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a class="btn sm" href="#contact">Book a free call</a>
+</nav>
+
+<!-- HERO + ANATOMY (pinned 3D scene) -->
+<section class="scene" id="top">
+  <div class="stage">
+    <div class="vig"></div>
+    <div class="hero" id="hero">
+      <span class="kick"><i></i>Available for new GoHighLevel builds</span>
+      <h1>Gabriel Rodriguez<span class="role">GoHighLevel <em id="type">Specialist</em></span></h1>
+      <p>I build the systems service businesses run on: GoHighLevel websites, funnels, CRM pipelines and SMS / email workflows that turn new leads into booked clients.</p>
+      <div class="acts"><a class="btn" href="#contact">Book a free 20-min call</a><a class="btn ghost" href="#volterra">See the work</a></div>
+      <div class="stats">
+        <div><b>20+</b><span>automations built</span></div>
+        <div><b>4</b><span>core industries: HVAC, fitness, dental, legal</span></div>
+        <div><b>24h</b><span>reply time, Mon–Sat</span></div>
+      </div>
+    </div>
+
+    <div class="iso-wrap" id="isoWrap"><div class="iso" id="iso"></div></div>
+    <svg class="lines" id="lines"></svg>
+    <div class="tags" id="tags"></div>
+    <div class="info" id="info"></div>
+    <div class="outro" id="outro"><span class="lbl">Put back together</span><h2>One system.<br><span class="gt">Built in GoHighLevel.</span></h2></div>
+    <div class="cue" id="cue">Scroll to take a GHL system apart <i></i></div>
+    <a class="skip" id="skip" href="#volterra">Skip to my work ↓</a>
+  </div>
+</section>
+
+<div class="tools" aria-label="Tools I build with"><div class="tools-in" id="tools"></div></div>
+
+<div class="narr" data-n="Every system starts|with a *real business*."></div>
+
+<!-- CASE STUDY 01: VOLTERRA -->
+<section class="sec cs" id="volterra">
+  <div class="wrap">
+    <div class="cs-head">
+      <span class="lbl">Case study 01 · Featured</span>
+      <h2>VOLTERRA<span class="sub">An electrical services website with its lead system in GoHighLevel</span></h2>
+      <div class="chips"><span>Website design</span><span>Hand-coded</span><span>GitHub Pages</span><span>GHL CRM</span><span>Lead workflows</span></div>
+    </div>
+    <div class="rig" data-rig>
+      <div class="mac"><div class="lid"><span class="cam"></span><div class="scr" data-label="VOLTERRA · desktop walkthrough" data-url="https://gabored-dot.github.io/Volterra/"><video src="./videos/d1.mp4" preload="none" muted loop playsinline></video></div></div><div class="base"><i></i></div></div>
+      <div class="phone"><div class="scr" data-label="VOLTERRA · mobile"><video src="./videos/cp1.mp4" preload="none" muted loop playsinline></video></div><span class="isl"></span></div>
+    </div>
+    <div class="cs-grid">
+      <div class="cs-col">
+        <h3>The challenge</h3>
+        <p>A local electrical services business needed a site that earns trust quickly and a way to make sure no enquiry is left waiting.</p>
+        <h3>What I built</h3>
+        <ul class="ticks">
+          <li>A hand-coded, mobile-first website hosted on GitHub Pages</li>
+          <li>Website enquiries connected to a GoHighLevel CRM</li>
+          <li>Pipeline stages for new, contacted and booked jobs</li>
+          <li>Lead workflows: instant reply to the customer and an alert to the business</li>
+        </ul>
+        <p class="draft">Draft copy · confirm details and add results before launch</p>
+      </div>
+      <div class="cs-col">
+        <h3>How a lead moves</h3>
+        <ol class="flow">
+          <li><b>Visitor</b><span>Finds the site and sends an enquiry</span></li>
+          <li><b>GoHighLevel</b><span>Contact created and placed in the pipeline</span></li>
+          <li><b>Workflow</b><span>Customer gets a reply, the business gets notified</span></li>
+          <li><b>Booked job</b><span>Opportunity moves to booked</span></li>
+        </ol>
+        <div class="acts"><a class="btn" href="https://gabored-dot.github.io/Volterra/" target="_blank" rel="noopener">View live site ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="narr" data-n="Then it has to|*connect* everything."></div>
+
+<!-- CASE STUDY 02: VALLE DEL SOL -->
+<section class="sec cs" id="valle">
+  <div class="wrap">
+    <div class="cs-head">
+      <span class="lbl">Case study 02 · Team project · Junior Web Developer</span>
+      <h2>Valle del Sol<span class="sub">Turning restaurant reservations into real estate tour invitations</span></h2>
+      <div class="chips"><span>Website</span><span>OpenTable API</span><span>Make</span><span>GoHighLevel</span><span>WhatsApp</span></div>
+    </div>
+    <div class="rig" data-rig>
+      <div class="mac"><div class="lid"><span class="cam"></span><div class="scr" data-label="Valle del Sol · website walkthrough" data-url="https://valledelsolcabo.com/torote"><video src="./videos/d2.mp4" preload="none" muted loop playsinline></video></div></div><div class="base"><i></i></div></div>
+      <div class="phone"><div class="scr" data-label="Valle del Sol · mobile"><video src="././videos/cp2.mp4" preload="none" muted loop playsinline></video></div><span class="isl"></span></div>
+    </div>
+    <div class="vds-top">
+      <div class="facts">
+        <div><span>Client</span><b>A restaurant and a real estate business under one company, Los Cabos</b></div>
+        <div><span>My role</span><b>Contributor in a team: website, integration and CRM automation</b></div>
+        <div><span>Live project</span><b><a href="https://valledelsolcabo.com/torote" target="_blank" rel="noopener">valledelsolcabo.com/torote ↗</a></b></div>
+      </div>
+      <div class="pc">
+        <div class="pc-c"><b>The challenge</b><p>The restaurant was busy through OpenTable, but the real estate side got few tour enquiries. The two ran as separate online experiences, and OpenTable has no native GoHighLevel integration.</p></div>
+        <div class="pc-c"><b>The idea</b><p>Restaurant guests had already decided to visit the property. A tour invite before dinner is a natural, low-pressure next step, so we used the audience that already existed.</p></div>
+      </div>
+    </div>
+
+    <h3 class="mini">From reservation to tour invite</h3>
+    <div class="pipe">
+      <div><i>1</i><b>OpenTable</b><span>Guest reserves a table</span></div>
+      <div><i>2</i><b>Make</b><span>Scheduled sync pulls new and updated reservations, up to 50 per run</span></div>
+      <div><i>3</i><b>GoHighLevel</b><span>Contact upserted with date, time, party size and send times 24h and 48h before</span></div>
+      <div><i>4</i><b>WhatsApp invite</b><span>“Yes, walk me through” or “No, just dinner”, email if undelivered</span></div>
+      <div><i>5</i><b>Guest says yes</b><span>Tagged, opportunity won, team notified, follow-up sent</span></div>
+    </div>
+
+    <div class="shots" id="shots"></div>
+
+    <div class="cs-grid">
+      <div class="cs-col">
+        <h3>My contributions</h3>
+        <ul class="ticks">
+          <li>Website development and implementation</li>
+          <li>Connecting the website forms to the business's services in GHL</li>
+          <li>Make automation and the OpenTable integration</li>
+          <li>GoHighLevel CRM integration and automated customer messages</li>
+          <li>Linking reservation activity to real estate tour opportunities</li>
+        </ul>
+      </div>
+      <div class="cs-col">
+        <h3>Built-in safeguards</h3>
+        <ul class="ticks">
+          <li>Upserts, so repeat runs update a contact instead of duplicating it</li>
+          <li>Cancelled reservations and guests with no email are skipped</li>
+          <li>Timing branches wait for the right send window</li>
+          <li>Email fallback when WhatsApp is undelivered</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="narr" data-n="And every client|launches *the same way*."></div>
+
+<!-- ONBOARDING SOP -->
+<section class="sec" id="onboarding">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl">GHL client onboarding · roofing marketing agency</span>
+      <h2>From a blank sub-account to a live AI lead system.</h2>
+      <p>I've carried out a six-stage onboarding SOP for a roofing marketing agency's clients, finished before the client's kickoff call. Click through the stages.</p>
+    </div>
+    <div class="sop">
+      <div class="sop-nav" id="sopNav"></div>
+      <div class="sop-body">
+        <div class="sop-bar"><i id="sopBar"></i></div>
+        <div id="sopPanel"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="narr" data-n="Some problems need more|than *GoHighLevel*."></div>
+
+<!-- BEYOND GHL -->
+<section class="sec" id="systems">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl">Custom builds</span>
+      <h2>Apps with their own database, admin and automation.</h2>
+      <p>When a client needs something GoHighLevel can't do on its own, I build it.</p>
+    </div>
+    <div class="apps" id="apps">
+      <article class="app rv">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><em>gabored-virtual-office.workers.dev</em></div><div class="scr" data-label="Virtual Office" data-url="https://gabored-virtual-office.gabriel-rodrigueztoto.workers.dev/"><video src="./videos/d3.mp4" preload="none" muted loop playsinline></video></div></div>
+        <div class="bd">
+          <div class="top"><h3>Virtual Office</h3><span class="st">Live</span></div>
+          <p>A web-based virtual office app with a Supabase backend, deployed on Cloudflare Workers and shipped from GitHub.</p>
+          <div class="stack"><span>Supabase</span><span>Cloudflare Workers</span><span>GitHub</span><span>VS Code</span></div>
+          <a class="go" href="https://gabored-virtual-office.gabriel-rodrigueztoto.workers.dev/" target="_blank" rel="noopener">Open live app ↗</a>
+        </div>
+      </article>
+      <article class="app rv">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><em>J&amp;Fresh · ordering</em></div><div class="scr" data-label="J&amp;Fresh ordering system" data-url="https://script.google.com/macros/s/AKfycbzGdWy1NPget2QyNbRyMvPvc9Sg73BvLeIQHKqVrRP8w1rZupLT9cAmnNnIyJXJlgIQOA/exec"><video src="./videos/d6.mp4" preload="none" muted loop playsinline></video></div></div>
+        <div class="bd">
+          <div class="top"><h3>J&amp;Fresh ordering system</h3><span class="st">Live</span></div>
+          <p>Online ordering with its own database, automations and an admin panel for managing orders.</p>
+          <div class="stack"><span>Google Apps Script</span><span>Database</span><span>Automation</span><span>Admin panel</span></div>
+          <a class="go" href="https://script.google.com/macros/s/AKfycbzGdWy1NPget2QyNbRyMvPvc9Sg73BvLeIQHKqVrRP8w1rZupLT9cAmnNnIyJXJlgIQOA/exec" target="_blank" rel="noopener">Open live app ↗</a>
+        </div>
+      </article>
+      <article class="app rv">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><em>RSVP · invitation</em></div><div class="scr" data-label="Wedding RSVP" data-url="https://script.google.com/macros/s/AKfycbwQ3wxikURk2JYt0MBjS6IZNyttn7GeLLqhIuaznJ3nJ42lRR_CUt7PzNQgWIaaOGKI5Q/exec"><video src="./videos/d4.mp4" preload="none" muted loop playsinline></video></div></div>
+        <div class="bd">
+          <div class="top"><h3>Wedding RSVP</h3><span class="st">Live</span></div>
+          <p>A minimalist RSVP site with a guest database and a reservation option.</p>
+          <div class="stack"><span>Google Apps Script</span><span>Guest database</span><span>Reservations</span><span>Minimal UI</span></div>
+          <a class="go" href="https://script.google.com/macros/s/AKfycbwQ3wxikURk2JYt0MBjS6IZNyttn7GeLLqhIuaznJ3nJ42lRR_CUt7PzNQgWIaaOGKI5Q/exec" target="_blank" rel="noopener">Open live app ↗</a>
+        </div>
+      </article>
+      <article class="app rv">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><em>Photo booth · guest upload</em></div><div class="scr" data-label="Photo booth &amp; auto-print"><video src="./videos/d5.mp4" preload="none" muted loop playsinline></video></div></div>
+        <div class="bd">
+          <div class="top"><h3>Photo booth &amp; auto-print</h3><span class="st wip">In development</span></div>
+          <p>Guests scan a QR code and upload photos, choose a single or 4-photo frame, and prints come out through a queue the host controls.</p>
+          <div class="stack"><span>Supabase</span><span>QR upload</span><span>Admin print queue</span><span>Node.js print agent</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MORE GHL WORK: SPIRAL GALLERY -->
+<section class="spiral" id="work">
+  <div class="sp-stage">
+    <div class="sp-copy">
+      <span class="lbl">More GoHighLevel work</span>
+      <h2>Funnels, sites and <span class="gt">booking systems.</span></h2>
+      <div class="sp-info" id="spInfo"></div>
+    </div>
+    <!-- Spiral cards: the panel text on the left comes from data-k (kind), .cap (title), data-d (description) and data-url -->
+    <div class="helix" id="helix">
+      <div class="hc" data-k="GoHighLevel funnel" data-d="Lead capture and booking funnel built end to end on GoHighLevel.">
+        <div class="scr" data-label="Service Business Funnel" data-url="https://sites.leadconnectorhq.com/preview/5AzZ7nKSPWqKzo7EuvQD"><video src="./videos/elevate.mp4" preload="none" muted loop playsinline></video></div>
+        <div class="cap">Service Business Funnel</div>
+      </div>
+      <div class="hc" data-k="GoHighLevel website" data-d="Full site rebuild with an integrated CRM pipeline and automated intake.">
+        <div class="scr" data-label="Client Website Rebuild · Artic Aire" data-url="https://sites.leadconnectorhq.com/preview/mBPjC92VKgItWE0hTTyR?notrack=true"><video src="././videos/artic aire.mp4" preload="none" muted loop playsinline></video></div>
+        <div class="cap">Client Website Rebuild · Artic Aire</div>
+      </div>
+      <div class="hc" data-k="GoHighLevel booking" data-d="Calendar, reminders and follow-up workflows built into one system.">
+        <div class="scr" data-label="Automated Booking System · PearlCare" data-url="https://sites.leadconnectorhq.com/preview/RqCALsbIWZAUY1DTPqYV"><video src="././videos/pearl care.mp4" preload="none" muted loop playsinline></video></div>
+        <div class="cap">Automated Booking System · PearlCare</div>
+      </div>
+      <div class="hc" data-k="GHL AI Studio" data-d="Modern agency website concept built to present service offerings.">
+        <div class="scr" data-label="AI Studio Build" data-url="https://agency-webs-4137ee48.vibepreview.com/"><video src="././videos/aistudio.mp4" preload="none" muted loop playsinline></video></div>
+        <div class="cap">AI Studio Build</div>
+      </div>
+      <!-- data-links: "City|URL;City|URL" — shows as clickable city buttons in the spiral panel -->
+      <div class="hc" data-k="Multi-location sites · GHL AI Studio" data-d="Seven location-focused websites for concrete cutting businesses, built for local search and conversion."
+           data-links="Houston, TX|https://houston-tx.vibepreview.com;Austin, TX|https://austin-tx.vibepreview.com;Los Angeles, CA|https://los-angeles.vibepreview.com;San Diego, CA|https://concrete-san-diego.vibepreview.com;San Jose, CA|https://san-jose.vibepreview.com;Las Vegas, NV|https://las-vegas.vibepreview.com;Little Rock, AR|https://little-rock.vibepreview.com">
+        <div class="scr" data-label="Concrete Cutting Website System" data-url="https://houston-tx.vibepreview.com"><video src="./videos/concrete.mp4" preload="none" muted loop playsinline></video></div>
+        <div class="cap">Concrete Cutting Website System</div>
+      </div>
+      <div class="hc" data-k="Hand-coded" data-d="Personal math tutoring website with services, resources and a clear student enquiry path.">
+        <div class="scr" data-label="MATHINGZ" data-url="https://gabored-dot.github.io/mathingz/"><video src="videos/mathingz.mp4" preload="none" muted loop playsinline></video></div>
+        <div class="cap">MATHINGZ</div>
+      </div>
+    </div>
+    <div class="sp-count"><b id="spNum">01</b> / <span id="spTot">06</span></div>
+  </div>
+</section>
+<!-- VIDEOS: intro + GoHighLevel walkthroughs -->
+<section class="sec vids" id="videos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl">Videos</span>
+      <h2>Meet me, then <span class="gt">watch me build.</span></h2>
+      <p>A quick hello first, then real walkthroughs recorded inside GoHighLevel.</p>
+    </div>
+    <!-- INTRO VIDEO: paste your Loom share link into data-loom, e.g.
+         data-loom="https://www.loom.com/share/abc123..."  It plays automatically (muted) when scrolled into view.
+         Leave it empty to show the placeholder. -->
+    <div class="intro" id="intro" data-loom="https://www.loom.com/share/dbd4780efd574318af5ae133c800d58f">
+      <div class="intro-ph">
+        <span class="intro-play" aria-hidden="true"></span>
+        <img src="assets/logo.png" alt="">
+        <b>Meet Gabriel</b>
+        <small>A quick intro: who I am and how I work</small>
+      </div>
+    </div>
+    <span class="lbl vids-cat">GoHighLevel walkthroughs</span>
+<div class="looms">
+      <a class="loom" href="https://www.loom.com/share/2799090abf4f4c7eb4d0d8947d5a12a3" target="_blank" rel="noopener"><span class="play">▶</span><div><b>Building a website in GHL AI Studio</b><small>Loom walkthrough ↗</small></div></a>
+      <a class="loom" href="https://www.loom.com/share/a0c6a495ec1d4c28ad582997b60c5a2f" target="_blank" rel="noopener"><span class="play">▶</span><div><b>Coding emails, reminders and follow-ups</b><small>Loom walkthrough ↗</small></div></a>
+    </div>
+  </div>
+</section>
+
+<div class="narr" data-n="Here's how we can|*work together*."></div>
+
+<!-- PACKAGES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl">Packages</span>
+      <h2>Pick where you want to start.</h2>
+      <p>Every project starts with a free 20-minute call. You get a fixed quote before any work begins.</p>
+    </div>
+    <div class="pk" id="pk"></div>
+    <div class="proc">
+      <div><i>01</i><b>Free call</b><p>We map your sales process, tools and where leads are falling through the cracks.</p></div>
+      <div><i>02</i><b>Build</b><p>I configure the website, funnel, pipeline and automations, with a live preview you can check.</p></div>
+      <div><i>03</i><b>Launch & refine</b><p>Every path is tested before go-live, then improved from real lead behaviour.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD LEAK CHECK -->
+<section class="sec" id="leak">
+  <div class="wrap lk">
+    <div>
+      <span class="lbl">Free 1-minute check</span>
+      <h2>Is your business leaking leads?</h2>
+      <p>Tick what's true for your business today. Each unticked box is a place where enquiries can go cold.</p>
+      <div class="score"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="tr"/><circle cx="60" cy="60" r="52" class="fg" id="ringFg"/></svg><b id="scoreN">0</b></div>
+        <div><b id="scoreT">Start ticking</b><p id="scoreP">Your score updates as you go.</p><a class="btn sm" id="leakCta" href="#contact">Get my free fix plan</a></div></div>
+    </div>
+    <ul class="lkl" id="lkl"></ul>
+  </div>
+</section>
+
+<!-- TESTIMONIALS (shows only when quotes are added in app.js) -->
+<section class="sec" id="testimonials" hidden>
+  <div class="wrap">
+    <div class="sec-head"><span class="lbl">Client words</span><h2>What clients say.</h2></div>
+    <div class="tm" id="tm"></div>
+  </div>
+</section>
+
+<div class="narr" data-n="And finally,|*who I am*."></div>
+
+<!-- ABOUT + EXPERIENCE -->
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div class="me">
+      <div class="photo"><img src="./assets/gab.jpg" alt="Gabriel Rodriguez" onerror="this.parentElement.classList.add('none');this.remove()"><span>GR</span></div>
+      <div class="me-card"><b>Antipolo City, Rizal, Philippines</b><span>Working with clients remotely · English, Tagalog</span></div>
+    </div>
+    <div>
+      <span class="lbl">About</span>
+      <h2>Systems thinking, applied to real businesses.</h2>
+      <p>I'm a GoHighLevel specialist who builds websites, funnels, CRM pipelines and multi-step SMS and email workflows for small businesses in HVAC, fitness and coaching, dental and legal services.</p>
+      <p>Every project starts the same way: understand how the business sells, then build the system that supports it without adding manual work for the owner. I follow SOPs closely, test every automation, and use Claude, ChatGPT and Gemini to draft logic and content faster.</p>
+      <p>Outside GoHighLevel, I've led and trained others as a District Leader on a two-year mission and handled US customer calls as an outbound caller, so I know how a lead feels on the other end.</p>
+      <div class="tl" id="tl"></div>
+      <div class="edu">
+        <div><span>Training</span><b>GoHighLevel Website Creator Training, 2026</b></div>
+        <div><span>Education</span><b>BYU Pathway (2025–2028) · Construction Engineering Technology & Management, AITECH (2025–2026)</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap faq">
+    <div class="sec-head"><span class="lbl">FAQ</span><h2>Questions clients ask first.</h2><p>Anything else, ask me on the free call.</p></div>
+    <div class="qa" id="qa"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap ct">
+    <div>
+      <span class="lbl">Contact</span>
+      <h2 class="big">Let's build your<br><span class="gt">next system.</span></h2>
+      <p>Tell me about your business and I'll map out the funnel, CRM and automation that fits it.</p>
+      <div class="live" id="liveNote" hidden><i></i><span><b>This form runs on a lead system I built.</b> Send it and an automatic reply lands in your inbox within a minute. That's the instant follow-up I build for clients.</span></div>
+      <div class="book" id="book"></div>
+      <ul class="ci">
+        <li><span>Email</span><a href="mailto:gabriel.rodrigueztoto@gmail.com">gabriel.rodrigueztoto@gmail.com</a></li>
+        <li><span>WhatsApp</span><a href="https://wa.me/639304969165?text=Hi%20Gabriel%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">+63 930 496 9165 ↗</a></li>
+        <li><span>Phone</span><a href="tel:+639304969165">+63 930 496 9165</a></li>
+        <li><span>Reply time</span><b>Within 24 hours, Mon–Sat</b></li>
+      </ul>
+      <a class="btn wa-btn" href="https://wa.me/639304969165?text=Hi%20Gabriel%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.4 1.8 1.7 3.2 3.5 3.8l1-1 2 .8v1.6c-3.5.4-7.2-3.3-6.8-6.8h1.6l.8 2z"/></svg>Chat on WhatsApp</a>
+      <div class="soc">
+        <a href="https://www.linkedin.com/in/gabriel-rodriguez-5285b2349" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.facebook.com/gabriel.rodriguez.779" target="_blank" rel="noopener">Facebook ↗</a>
+        <a href="https://www.instagram.com/gabored_/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://wa.me/639304969165?text=Hi%20Gabriel%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp ↗</a>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="f2"><label>Full name<input name="name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
+      <div class="f2"><label>Business name<input name="business" autocomplete="organization"></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label></div>
+      <label>What do you need?
+        <span class="need" id="need"><button type="button">Website</button><button type="button">Funnel</button><button type="button">CRM & pipeline</button><button type="button">Automations</button><button type="button">AI / integrations</button><button type="button">Custom app</button></span>
+      </label>
+      <label>Tell me about your project<textarea name="message" rows="4" required></textarea></label>
+      <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn full" id="send">Send message</button>
+      <p class="fmsg" id="fmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap fr">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt=""><span>Gabriel Rodriguez</span></a>
+    <span>GoHighLevel Specialist · Website Builder · Workflow Automation</span>
+    <span class="fl"><a href="https://www.linkedin.com/in/gabriel-rodriguez-5285b2349/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/gabriel.rodriguez.779" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/639304969165?text=Hi%20Gabriel%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp</a></span>
+    <span>© 2026 Gabriel Rodriguez</span>
+  </div>
+</footer>
+
+<a class="wa-float" id="waf" href="https://wa.me/639304969165?text=Hi%20Gabriel%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Gabriel on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.4 1.8 1.7 3.2 3.5 3.8l1-1 2 .8v1.6c-3.5.4-7.2-3.3-6.8-6.8h1.6l.8 2z"/></svg><span>Chat on WhatsApp</span></a>
+
+<div class="lb" id="lb" aria-hidden="true"><button class="lb-x" id="lbX" aria-label="Close">×</button><div class="lb-in" id="lbIn"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="scene3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
