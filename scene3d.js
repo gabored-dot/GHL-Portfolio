@@ -11,13 +11,15 @@
   var T = window.THREE;
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = innerWidth < 760;
-  var N = small ? 4200 : 9000;
+  var lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  var N = small || lowEnd ? 3000 : 6000;
 
   var canvas = document.createElement('canvas');
   canvas.id = 'scene3d'; canvas.setAttribute('aria-hidden', 'true');
   var R;
   try { R = new T.WebGLRenderer({ canvas: canvas, antialias: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) { return; }
-  R.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75));
+  var PR = Math.min(devicePixelRatio || 1, 1); // soft glowing points don't need retina resolution
+  R.setPixelRatio(PR);
   R.setClearColor(0x050818, 1);
   document.body.insertBefore(canvas, document.body.firstChild);
   document.documentElement.classList.add('has-3d');
@@ -113,11 +115,17 @@
   }
 
   /* ---------------- scroll position → stop index ---------------- */
+  /* section positions are measured once and on layout changes, never during scrolling */
+  var tops = [];
+  function absTop(el) { var y = 0; for (var e = el; e; e = e.offsetParent) y += e.offsetTop; return y; }
+  function measure() { tops = els.map(function (e) { return e ? absTop(e) : null; }); }
+  addEventListener('resize', measure); if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
+  measure();
   function stopF() {
     var mid = scrollY + innerHeight * .5, f = 0;
-    for (var k = 0; k < els.length; k++) {
-      if (!els[k]) continue;
-      var top = els[k].getBoundingClientRect().top + scrollY, next = els[k + 1] ? els[k + 1].getBoundingClientRect().top + scrollY : top + innerHeight;
+    for (var k = 0; k < tops.length; k++) {
+      if (tops[k] === null) continue;
+      var top = tops[k], next = tops[k + 1] != null ? tops[k + 1] : top + innerHeight;
       if (mid >= top) f = k + Math.min(1, Math.max(0, (mid - top) / Math.max(1, next - top)));
     }
     return Math.min(f, els.length - 1);
@@ -129,13 +137,16 @@
   var mx = 0, my = 0, tmx = 0, tmy = 0;
   addEventListener('pointermove', function (e) { tmx = e.clientX / innerWidth * 2 - 1; tmy = -(e.clientY / innerHeight * 2 - 1); }, { passive: true });
 
-  var sf = 0, last = performance.now(), running = true, rotY = 0;
+  var sf = 0, last = performance.now(), running = true, rotY = 0, slowAcc = 16, fc = 0, quality = 2, skipN = 0;
   document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(frame); } });
   var lerp = function (a, b, t) { return a + (b - a) * t; };
 
   function frame(now) {
     if (!running) return;
-    var dt = Math.min(.05, (now - last) / 1000); last = now;
+    var raw = now - last, dt = Math.min(.05, raw / 1000); last = now;
+    // auto quality: if frames are slow for ~1.5s, draw fewer particles at a lower resolution
+    if (raw < 200) { slowAcc = slowAcc * .97 + raw * .03; if (++fc > 90 && slowAcc > 22 && quality > 0) { quality--; fc = 0;
+      g.setDrawRange(0, Math.floor(N * (quality === 1 ? .65 : .4))); PR = Math.max(.6, PR * .8); R.setPixelRatio(PR); size(); } }
     var tf = stopF(); sf += (tf - sf) * (RM ? 1 : .06);
     var a = Math.floor(sf), b = Math.min(STOPS.length - 1, a + 1), k = sf - a;
     // hold each shape through most of its section, morph near the boundary
@@ -152,6 +163,9 @@
     if (A.fy !== undefined && B.fy === undefined && e < .01) rotY = A.fy;
     cloud.rotation.set(my * .15 + lerp(xA, xB, e), lerp(rA, rB, e) + mx * .3, 0);
     U.uM.value.set(mx, my); U.uT.value += dt;
+    // while idle (not scrolling, mouse still) the slow drift only needs ~30 fps
+    var idle = Math.abs(tf - sf) < .0005 && Math.abs(tmx - mx) < .002 && Math.abs(tmy - my) < .002;
+    if (idle && (++skipN & 1)) { if (!RM) requestAnimationFrame(frame); return; }
     R.render(scene, cam);
     if (!RM || Math.abs(tf - sf) > .001) requestAnimationFrame(frame);
   }
