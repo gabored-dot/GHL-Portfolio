@@ -77,7 +77,7 @@ const placeholder = (label, url) => `<div class="ph"><img src="assets/logo.png" 
 /* load + play only near the screen, pause when it leaves (works on any <video> in the page) */
 const vio = new IntersectionObserver(es => es.forEach(e => {
   const v = e.target;
-  if (e.isIntersecting) { if (RM) { if (v.preload === 'none') { v.preload = 'metadata'; v.load(); } } else v.play().catch(() => {}); }
+  if (e.isIntersecting) { if (RM) { if (v.preload === 'none') { v.preload = 'metadata'; v.load(); } } else if (!v.closest('.hc')) v.play().catch(() => {}); }
   else if (!v.paused) v.pause();
 }), { rootMargin: '200px 0px' });
 $$('.scr').forEach(s => {
@@ -269,60 +269,95 @@ const setInfo = a => { if (a === lastA) return; lastA = a;
 const sm = { ex: 0, x: 68, y: 56 };
 const navLinks = $$('#navl a'), secs = navLinks.map(a => $(a.getAttribute('href')));
 const narrs = $$('.narr');
-const spiral = $('#work'), hcs = $$('.hc'); let spCur = -1;
+const spiral = $('#work'), hcs = $$('.hc'), hcv = hcs.map(c => $('video', c)); let spCur = -1, spLive = false;
+const prog = $('#prog'), nav = $('#nav'), waf = $('#waf'), skip = $('#skip'), spInfo = $('#spInfo'), spNum = $('#spNum');
+
+/* Performance: element positions are measured once (and again only on resize / layout change),
+   so scrolling never forces the browser to recalculate layout mid-frame. */
+const L = { scene: [0, 0], spiral: [0, 0], narr: [], secs: [], max: 1, tagW: [] };
+const absTop = el => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
+const measure = () => {
+  L.scene = [absTop(scene), scene.offsetHeight]; L.spiral = [absTop(spiral), spiral.offsetHeight];
+  L.narr = narrs.map(n => [absTop(n), n.offsetHeight]); L.secs = secs.map(s => s ? absTop(s) : 1e9);
+  L.max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  L.tagW = tags.map(t => t.offsetWidth); dirty = true;
+};
+let dirty = true, lastY = -1, lastMx = 9, lastMy = 9;
+addEventListener('resize', measure);
+new ResizeObserver(measure).observe(document.body);
+if (document.fonts) document.fonts.ready.then(measure);
+
+/* callout lines: built once, then only their attributes change */
+const NS = 'http://www.w3.org/2000/svg';
+const dots = slabs.map(() => lines.appendChild(document.createElementNS(NS, 'circle')));
+const paths = slabs.map(() => lines.appendChild(document.createElementNS(NS, 'path')));
+dots.forEach(c => c.setAttribute('r', 4)); paths.forEach(pa => pa.setAttribute('fill', 'none'));
+const ancs = slabs.map(s => $('.anc', s));
+let calloutsOn = true;
+const setCallouts = on => { if (on === calloutsOn) return; calloutsOn = on; lines.style.display = on ? '' : 'none'; tags.forEach(t => t.style.opacity = on ? '' : 0); };
+let pts = [];
+
 const frame = () => {
-  const W = innerWidth, H = innerHeight, mob = W < 820;
-  const r = scene.getBoundingClientRect(), p = cl(-r.top / (r.height - H), 0, 1), live = r.bottom > 0 && r.top < H;
+  requestAnimationFrame(frame);
+  const W = innerWidth, H = innerHeight, mob = W < 820, y = scrollY;
+  const [sTop, sH] = L.scene, p = cl((y - sTop) / (sH - H), 0, 1), live = y + H > sTop && y < sTop + sH;
+  const ex = live ? ease(seg(p, .08, .24)) - ease(seg(p, .9, .985)) : sm.ex;
+  const tx = mob ? 50 : (ex > .05 && p < .9 ? 54 : 68), ty = mob ? 30 : (56 - ex * 4);
+  // nothing scrolled, no mouse movement and the 3D stack has settled: skip all work this frame
+  const moving = y !== lastY || mx !== lastMx || my !== lastMy;
+  if (!moving && !dirty && (!live || (Math.abs(ex - sm.ex) < .0005 && Math.abs(tx - sm.x) < .02 && Math.abs(ty - sm.y) < .02))) return;
+  lastY = y; lastMx = mx; lastMy = my; dirty = false;
+
   if (live) {
-    const ex = ease(seg(p, .08, .24)) - ease(seg(p, .9, .985));
+    // read anchor positions first (from the last frame's layout), then write
+    const show = !mob && sm.ex > .6 && p < .9;
+    if (show) pts = ancs.map((an, i) => { const b = an.getBoundingClientRect(); return [i, b.left + 5, b.top + 5]; }).sort((u, v) => u[2] - v[2]);
     const a = p > .26 && p < .88 ? Math.min(N - 1, Math.floor(seg(p, .26, .88) * N)) : -1;
-    const tx = mob ? 50 : (ex > .05 && p < .9 ? 54 : 68), ty = mob ? 30 : (56 - ex * 4);
     sm.ex += (ex - sm.ex) * .1; sm.x += (tx - sm.x) * .08; sm.y += (ty - sm.y) * .08;
-    wrap.style.left = sm.x + '%'; wrap.style.top = sm.y + '%';
+    wrap.style.transform = `translate3d(${(sm.x - 50) / 100 * W}px,${(sm.y - 50) / 100 * H}px,0)`;
     const sc = mob ? .62 : Math.min(1.05, (H - 100) / 700);
     iso.style.transform = `scale(${sc}) rotateX(${56 - my * 6}deg) rotateZ(${-40 + mx * 8 + sm.ex * 6}deg)`;
     const gap = 14 + sm.ex * (mob ? 60 : 74);
-    slabs.forEach((s, i) => { const z = ((N - 1) / 2 - i) * gap ; const o = i === a ? 70 : 0; s.style.transform = `translate3d(${o}px,${-o}px,${z}px)`; });
+    slabs.forEach((s, i) => { const z = ((N - 1) / 2 - i) * gap; const o = i === a ? 70 : 0; s.style.transform = `translate3d(${o}px,${-o}px,${z}px)`; });
     hero.style.opacity = 1 - seg(p, .03, .12); hero.style.pointerEvents = p < .08 ? 'auto' : 'none';
     cue.style.opacity = 1 - seg(p, .01, .06);
     outro.style.opacity = seg(p, .93, .99);
+    skip.style.opacity = 1 - seg(p, .02, .1); skip.style.pointerEvents = p < .08 ? 'auto' : 'none';
     setInfo(a);
-    // callouts
-    const show = !mob && sm.ex > .6 && p < .9;
-    let svg = '';
+    setCallouts(show);
     if (show) {
-      const colX = W - Math.max(W * .05, 18), pts = slabs.map((s, i) => { const b = $('.anc', s).getBoundingClientRect(); return [i, b.left + 5, b.top + 5]; }).sort((u, v) => u[2] - v[2]);
-      let prev = -1e9;
-      pts.forEach(([i, x, y]) => { const t = tags[i], ty2 = Math.max(y, prev + 44); prev = ty2; const tw2 = t.offsetWidth, tl = colX - tw2;
-        t.style.left = tl + 'px'; t.style.top = ty2 + 'px'; t.style.opacity = a < 0 || a === i ? 1 : .55; t.classList.toggle('on', a === i);
-        const on = a === i; svg += `<circle cx="${x}" cy="${y}" r="4" fill="${on ? '#2cc3ae' : '#fff'}"/><path d="M${x} ${y} L${tl - 28} ${ty2} L${tl - 6} ${ty2}" fill="none" stroke="${on ? '#2cc3ae' : '#ffffff55'}" stroke-width="${on ? 1.6 : 1}"/>`; });
-    } else tags.forEach(t => t.style.opacity = 0);
-    lines.innerHTML = svg;
+      const colX = W - Math.max(W * .05, 18); let prev = -1e9;
+      pts.forEach(([i, x, y2]) => { const t = tags[i], ty2 = Math.max(y2, prev + 44); prev = ty2; const tl = colX - (L.tagW[i] || 120), on = a === i;
+        t.style.transform = `translate3d(${tl}px,${ty2}px,0) translateY(-50%)`; t.style.opacity = a < 0 || on ? 1 : .55; t.classList.toggle('on', on);
+        dots[i].setAttribute('cx', x); dots[i].setAttribute('cy', y2); dots[i].setAttribute('fill', on ? '#2cc3ae' : '#fff');
+        paths[i].setAttribute('d', `M${x} ${y2} L${tl - 28} ${ty2} L${tl - 6} ${ty2}`); paths[i].setAttribute('stroke', on ? '#2cc3ae' : '#ffffff55'); paths[i].setAttribute('stroke-width', on ? 1.6 : 1); });
+    }
   }
-  // spiral gallery
-  const sr = spiral.getBoundingClientRect();
-  if (sr.bottom > 0 && sr.top < H) {
-    const sp = cl(-sr.top / (sr.height - H), 0, 1), pos = sp * (WORK.length - 1), R = mob ? 220 : 380, cur = Math.round(pos);
+  // spiral gallery (only the front card's video plays)
+  const [spT, spH] = L.spiral, inSp = y + H > spT && y < spT + spH;
+  if (inSp) {
+    const sp = cl((y - spT) / (spH - H), 0, 1), pos = sp * (WORK.length - 1), R = mob ? 220 : 380, cur = Math.round(pos);
     hcs.forEach((c, i) => { const d = i - pos, ad = Math.abs(d);
       c.style.transform = `translate(-50%,-50%) translateY(${d * (mob ? 70 : 120)}px) translateZ(${-R}px) rotateY(${d * 36}deg) translateZ(${R}px)`;
       c.style.opacity = ad > 3.2 ? 0 : cl(1 - ad * .3, .08, 1); c.style.zIndex = 100 - Math.round(ad * 10); c.classList.toggle('on', i === cur); });
-    if (cur !== spCur) { spCur = cur; const w = WORK[cur];
-      $('#spInfo').innerHTML = `<span class="k">${esc(w.k)}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p>${w.links.length ? `<div class="cities">${w.links.map(([n, u]) => `<a href="${esc(u.trim())}" target="_blank" rel="noopener">${esc(n.trim())} ↗</a>`).join('')}</div>` : w.url ? `<a class="btn sm" href="${esc(w.url)}" target="_blank" rel="noopener">View live ↗</a>` : '<span class="lbl" style="color:var(--mut)">Screenshots on request</span>'}`;
-      $('#spNum').textContent = String(cur + 1).padStart(2, '0'); }
-  }
-  // narration words
-  narrs.forEach(n => { const b = n.getBoundingClientRect(); if (b.bottom < -50 || b.top > H + 50) return;
-    const ws = n._w || (n._w = $$('.w', n)); const q = cl((H * .82 - b.top) / (b.height * .9), 0, 1);
-    ws.forEach((w, i) => w.classList.toggle('on', i < q * ws.length + .01)); });
+    if (cur !== spCur || !spLive) { spCur = cur; spLive = true; const w = WORK[cur];
+      hcv.forEach((v, i) => { if (!v || v.closest('.failed')) return; if (i === cur && !RM) v.play().catch(() => {}); else if (!v.paused) v.pause(); });
+      spInfo.innerHTML = `<span class="k">${esc(w.k)}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p>${w.links.length ? `<div class="cities">${w.links.map(([n, u]) => `<a href="${esc(u.trim())}" target="_blank" rel="noopener">${esc(n.trim())} ↗</a>`).join('')}</div>` : w.url ? `<a class="btn sm" href="${esc(w.url)}" target="_blank" rel="noopener">View live ↗</a>` : '<span class="lbl" style="color:var(--mut)">Screenshots on request</span>'}`;
+      spNum.textContent = String(cur + 1).padStart(2, '0'); }
+  } else if (spLive) { spLive = false; hcv.forEach(v => v && !v.paused && v.pause()); }
+  // narration words (classes change only when the count changes)
+  narrs.forEach((n, k) => { const [nt, nh] = L.narr[k] || [0, 0], top = nt - y; if (top + nh < -50 || top > H + 50) return;
+    const ws = n._w || (n._w = $$('.w', n)), q = cl((H * .82 - top) / (nh * .9), 0, 1), c = Math.ceil(q * ws.length - .01);
+    if (c !== n._c) { n._c = c; ws.forEach((w, i) => w.classList.toggle('on', i < c)); } });
   // progress + nav
-  const max = document.documentElement.scrollHeight - H; $('#prog').style.width = (scrollY / max * 100) + '%';
-  $('#nav').classList.toggle('solid', scrollY > 40 && !live || p >= 1);
-  $('#waf').classList.toggle('on', scrollY > H * .9);
-  $('#skip').style.opacity = 1 - seg(p, .02, .1); $('#skip').style.pointerEvents = p < .08 ? 'auto' : 'none';
-  let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < H * .45) cur = i; });
+  prog.style.transform = `scaleX(${y / L.max})`;
+  nav.classList.toggle('solid', y > 40 && !live || p >= 1);
+  waf.classList.toggle('on', y > H * .9);
+  let cur = -1; L.secs.forEach((t, i) => { if (t - y < H * .45) cur = i; });
   navLinks.forEach((l, i) => l.classList.toggle('on', i === cur));
-  requestAnimationFrame(frame);
 };
+wrap.style.left = '50%'; wrap.style.top = '50%';
+measure();
 requestAnimationFrame(frame);
 
 /* ---------- heading reveals + magnetic buttons ---------- */
@@ -349,7 +384,17 @@ if (FINE) {
   });
 }
 
-
+/* ---------- liquid ripple on screens ---------- */
+const liqD = $('#liqD'), liqT = $('#liqT'); let liqRaf = 0;
+document.addEventListener('pointerover', e => {
+  const s = e.target.closest('.scr'); if (!s || RM || s.classList.contains('wob')) return;
+  $$('.scr.wob').forEach(x => x.classList.remove('wob')); s.classList.add('wob');
+  cancelAnimationFrame(liqRaf); const t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / 1100); liqD.setAttribute('scale', (1 - k) * (1 - k) * 46);
+    liqT.setAttribute('baseFrequency', `${.008 + k * .006} ${.018 - k * .006}`);
+    if (k < 1) liqRaf = requestAnimationFrame(step); else s.classList.remove('wob'); };
+  liqRaf = requestAnimationFrame(step);
+});
 
 /* ---------- preloader ---------- */
 let pp = 0; const pt = setInterval(() => { pp = Math.min(92, pp + 9); $('#preBar').style.width = pp + '%'; }, 70);
