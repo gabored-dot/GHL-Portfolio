@@ -13,7 +13,7 @@
       BOOKING_URL – a booking page to embed: Google Calendar appointment schedule (free), Calendly (free) or a GHL calendar
       GA_ID       – Google Analytics 4 measurement ID, e.g. 'G-ABC123XYZ' (free)
       CLARITY_ID  – Microsoft Clarity project ID (free heatmaps + session recordings) */
-const CONFIG = { LEADS_URL: '', GHL_WEBHOOK: '', BOOKING_URL: '', GA_ID: 'G-HCQNBFXD5D', CLARITY_ID: '' };
+const CONFIG = { LEADS_URL: 'https://script.google.com/macros/s/AKfycbxc4Xf6lmT7A_ZFC_kimF5Y1knNReAa_awa-rtsWK-CegDRx1YJ-ogQ2NZjLeGvjA36Sg/exec', GHL_WEBHOOK: '', BOOKING_URL: '', GA_ID: 'G-HCQNBFXD5D', CLARITY_ID: '' };
 const EMAILJS = { publicKey: 'DYt8cPRH3WNxMzAQW', service: 'service_6afy00u', template: 'template_2go9wkr' };
 
 (() => {
