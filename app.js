@@ -337,6 +337,8 @@ document.addEventListener('pointerover', e => {
 /* ---------- preloader ---------- */
 let pp = 0; const pt = setInterval(() => { pp = Math.min(92, pp + 9); $('#preBar').style.width = pp + '%'; }, 70);
 const done = () => { clearInterval(pt); $('#preBar').style.width = '100%'; setTimeout(() => $('#pre').classList.add('done'), 250); };
-if (document.readyState === 'complete') done(); else addEventListener('load', done);
+// Skip the loading screen when arriving at a section from another page (e.g. the blog menu), and never keep it longer than 2.5s
+if (location.hash || document.readyState === 'complete') { clearInterval(pt); $('#pre').classList.add('done'); }
+else { addEventListener('load', done); setTimeout(done, 2500); }
 setTimeout(done, 3500);
 })();
