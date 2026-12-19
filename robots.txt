@@ -1,0 +1,6 @@
+# Everyone is welcome, including AI assistants (ChatGPT, Claude, Perplexity, Gemini),
+# so they can read and recommend this portfolio.
+User-agent: *
+Allow: /
+
+Sitemap: https://gabrd.com/sitemap.xml

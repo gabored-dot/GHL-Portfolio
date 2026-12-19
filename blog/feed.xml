@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>Gabriel Rodriguez blog</title><link>https://gabrd.com/blog/</link><description>Practical GoHighLevel articles from real builds.</description><language>en</language>
+  <item><title>Speed to lead: why the first 5 minutes decide most enquiries, and the GoHighLevel workflow I build to win them</title><link>https://gabrd.com/blog/speed-to-lead-gohighlevel.html</link><guid>https://gabrd.com/blog/speed-to-lead-gohighlevel.html</guid><pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate><description>What the research says about lead response time, and the GoHighLevel triggers, follow-ups, reply branching and fallbacks I build so no enquiry waits.</description></item>
+  <item><title>How we connected OpenTable to GoHighLevel with Make to turn dinner guests into tour enquiries</title><link>https://gabrd.com/blog/opentable-to-gohighlevel-make.html</link><guid>https://gabrd.com/blog/opentable-to-gohighlevel-make.html</guid><pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate><description>A walkthrough of the Valle del Sol build: a Make scheduled sync from OpenTable, GoHighLevel upserts, timed WhatsApp invites with email fallback, and the safeguards that keep it clean.</description></item>
+</channel></rss>

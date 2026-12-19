@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- Blog page. Edit the text between <article> tags. If you change the title or description,
+     also update them in the structured-data (ld+json) block below, blog/index.html and sitemap.xml. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenTable to GoHighLevel with Make: the Valle del Sol build | Gabriel Rodriguez</title>
+<meta name="description" content="A walkthrough of the Valle del Sol build: a Make scheduled sync from OpenTable, GoHighLevel upserts, timed WhatsApp invites with email fallback, and the safeguards that keep it clean.">
+<link rel="canonical" href="https://gabrd.com/blog/opentable-to-gohighlevel-make.html">
+<meta name="author" content="Gabriel Rodriguez">
+<meta name="theme-color" content="#050818">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Gabriel Rodriguez">
+<meta property="og:url" content="https://gabrd.com/blog/opentable-to-gohighlevel-make.html">
+<meta property="og:title" content="OpenTable to GoHighLevel with Make: the Valle del Sol build | Gabriel Rodriguez">
+<meta property="og:description" content="A walkthrough of the Valle del Sol build: a Make scheduled sync from OpenTable, GoHighLevel upserts, timed WhatsApp invites with email fallback, and the safeguards that keep it clean.">
+<meta property="og:image" content="https://gabrd.com/assets/vds-4.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "How we connected OpenTable to GoHighLevel with Make to turn dinner guests into tour enquiries", "description": "A walkthrough of the Valle del Sol build: a Make scheduled sync from OpenTable, GoHighLevel upserts, timed WhatsApp invites with email fallback, and the safeguards that keep it clean.", "image": "https://gabrd.com/assets/vds-4.jpg", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Person", "@id": "https://gabrd.com/#person", "name": "Gabriel Rodriguez", "url": "https://gabrd.com/", "jobTitle": "GoHighLevel Specialist"}, "publisher": {"@id": "https://gabrd.com/#person"}, "mainEntityOfPage": "https://gabrd.com/blog/opentable-to-gohighlevel-make.html", "url": "https://gabrd.com/blog/opentable-to-gohighlevel-make.html", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://gabrd.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://gabrd.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "OpenTable to GoHighLevel with Make: the Valle del Sol build", "item": "https://gabrd.com/blog/opentable-to-gohighlevel-make.html"}]}]}</script>
+<link rel="icon" href="../assets/logo.png">
+<link rel="alternate" type="application/rss+xml" title="Gabriel Rodriguez blog" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body class="blog">
+<nav class="nav solid">
+  <a class="brand" href="../"><img src="../assets/logo.png" alt=""><span>Gabriel Rodriguez</span></a>
+  <ul>
+    <li><a href="../#volterra">Work</a></li><li><a href="../#services">Packages</a></li><li><a href="../#leak">Lead check</a></li><li><a href="../#about">About</a></li><li><a class="on" href="./">Blog</a></li>
+  </ul>
+  <a class="btn sm" href="../#contact">Book a free call</a>
+</nav>
+<main>
+  <article class="art">
+    <div class="crumb"><a href="../">Home</a> / <a href="./">Blog</a></div>
+    <span class="lbl">Case study · Integration</span>
+    <h1>How we connected OpenTable to GoHighLevel with Make to turn dinner guests into tour enquiries</h1>
+    <div class="meta"><img src="../assets/gab.jpg" alt="" onerror="this.src='../assets/logo.png'"><span>By <b>Gabriel Rodriguez</b></span><time datetime="2026-12-17">December 17, 2026</time><span>8 min read</span></div>
+    <div class="body">
+      <p class="lead">Valle del Sol in Los Cabos runs a restaurant and a real estate business under one company. The restaurant was busy, with reservations coming in through OpenTable. The real estate side got far fewer tour enquiries. This is how our team connected the two, so dinner guests were invited to see the property before they arrived.</p>
+
+      <div class="note"><b>My role.</b> This was a team project. I worked on it as a junior web developer: website development, connecting the website forms to the business's services in GoHighLevel, the Make automation and OpenTable integration, and the GoHighLevel CRM automation and customer messages. The live project is at <a href="https://valledelsolcabo.com/torote" target="_blank" rel="noopener">valledelsolcabo.com/torote</a>.</div>
+
+      <nav class="toc" aria-label="In this article"><b>IN THIS ARTICLE</b><ol>
+        <li><a href="#problem">The problem: two businesses, one audience</a></li>
+        <li><a href="#flow">How the system works</a></li>
+        <li><a href="#make">Step 1: the Make scheduled sync</a></li>
+        <li><a href="#ghl">Step 2: upserting the contact in GoHighLevel</a></li>
+        <li><a href="#invite">Step 3: the timed WhatsApp invite</a></li>
+        <li><a href="#safeguards">The safeguards</a></li>
+        <li><a href="#lessons">What I'd tell anyone building something similar</a></li>
+      </ol></nav>
+
+      <h2 id="problem">The problem: two businesses, one audience</h2>
+      <p>The restaurant and the real estate business ran as separate online experiences. Guests who booked a table had no reason to hear about the property, and the sales team had no way of knowing who was about to visit.</p>
+      <p>There was also a technical gap: <strong>OpenTable has no native GoHighLevel integration</strong>, so reservations never reached the CRM where the follow-up automation lived.</p>
+      <p>The idea behind the build was simple. Someone who has booked dinner at the property has already decided to visit. Inviting them to a short tour before dinner is a natural, low-pressure next step. We didn't need a new audience. We needed to reach the one that was already coming.</p>
+
+      <h2 id="flow">How the system works</h2>
+      <ol class="steps">
+        <li><b>OpenTable</b>A guest reserves a table.</li>
+        <li><b>Make</b>A scheduled sync pulls new and updated reservations, up to 50 per run.</li>
+        <li><b>GoHighLevel</b>The guest's contact is upserted with the reservation date, time and party size, plus calculated send times 24 and 48 hours before the reservation.</li>
+        <li><b>WhatsApp invite</b>At the right time the guest receives a tour invitation with two replies: "Yes, walk me through" or "No, just dinner". If WhatsApp doesn't deliver, an email goes instead.</li>
+        <li><b>Guest says yes</b>The contact is tagged, the opportunity is marked won, the team is notified and a follow-up is sent.</li>
+      </ol>
+      <figure><img src="../assets/vds-4.jpg" alt="The full Flow A workflow in GoHighLevel showing every path and fallback" loading="lazy"><figcaption>"Flow A" in GoHighLevel, full view: every path and fallback the automation covers.</figcaption></figure>
+
+      <h2 id="make">Step 1: the Make scheduled sync</h2>
+      <p>Because there's no direct connection, Make sits in the middle. A scenario runs on a schedule, asks OpenTable for new and updated reservations, and processes up to 50 per run. Pulling on a schedule is simpler and more predictable than waiting for events, and it means an updated reservation (a new time, a bigger party) is picked up on the next run.</p>
+      <figure><img src="../assets/vds-2.jpg" alt="Make scenario connecting OpenTable reservations to GoHighLevel" loading="lazy"><figcaption>The Make scenario sending OpenTable reservations to GoHighLevel. The location ID is blurred.</figcaption></figure>
+
+      <h2 id="ghl">Step 2: upserting the contact in GoHighLevel</h2>
+      <p>For each reservation, Make sends the guest to GoHighLevel as an <strong>upsert</strong>: if the contact already exists it's updated, and if not it's created. The reservation details are written to the contact as custom fields: date, time and party size.</p>
+      <p>Make also writes two calculated values: the times 48 hours and 24 hours before the reservation. Storing these on the contact means the GoHighLevel workflow doesn't have to do date maths. It simply waits until the stored time, then sends.</p>
+
+      <h2 id="invite">Step 3: the timed WhatsApp invite</h2>
+      <p>The main workflow, which we called Flow A, uses timing branches to hold each guest until their send window. Then it sends a WhatsApp invitation to tour the property, with two quick replies: "Yes, walk me through" or "No, just dinner".</p>
+      <figure><img src="../assets/vds-3.jpg" alt="Close-up of Flow A showing timing branches, WhatsApp replies, tagging and email fallback" loading="lazy"><figcaption>Flow A, zoomed in: timing branches, WhatsApp replies, tagging and the email fallback.</figcaption></figure>
+      <p>What happens next depends on the reply:</p>
+      <ul>
+        <li><strong>"Yes, walk me through":</strong> the contact is tagged, the opportunity is marked won, the team is notified so they can prepare the tour, and the guest receives a follow-up.</li>
+        <li><strong>"No, just dinner":</strong> nothing more is sent about the tour. The guest simply enjoys dinner.</li>
+        <li><strong>WhatsApp not delivered:</strong> the invitation goes by email instead, so guests without WhatsApp are still reached.</li>
+      </ul>
+      <p>Separate workflows handle the website forms (newsletter sign-ups, webhook hand-offs and enquiries for the events team), so each type of enquiry reaches the right people.</p>
+      <figure><img src="../assets/vds-1.jpg" alt="Website form workflows in GoHighLevel, each handled by its own workflow" loading="lazy"><figcaption>Website form workflows: newsletter, webhook and events-team hand-offs, each its own workflow.</figcaption></figure>
+
+      <h2 id="safeguards">The safeguards</h2>
+      <p>A system that messages restaurant guests has to be careful. These were built in from the start:</p>
+      <ul>
+        <li><strong>Upserts, not creates.</strong> Repeat runs update a contact instead of duplicating it, so a guest never gets two invitations for one reservation.</li>
+        <li><strong>Cancelled reservations are skipped</strong>, and so are guests with no email address.</li>
+        <li><strong>Timing branches</strong> wait for the right send window rather than messaging the moment a booking syncs.</li>
+        <li><strong>An email fallback</strong> takes over when WhatsApp is undelivered.</li>
+      </ul>
+      <figure><img src="../assets/vds-5.jpg" alt="List of published campaign workflows with enrolment counts" loading="lazy"><figcaption>The campaign workflows, all published, with enrolment counts.</figcaption></figure>
+
+      <h2 id="lessons">What I'd tell anyone building something similar</h2>
+      <ol>
+        <li><strong>Look for the audience you already have.</strong> The best lead source here wasn't an ad. It was people who had already booked.</li>
+        <li><strong>"No native integration" usually just means a middle layer.</strong> Make (or a similar tool) can move data between almost any two systems with an API.</li>
+        <li><strong>Calculate times once, store them as fields.</strong> It keeps the workflow simple and easy to debug.</li>
+        <li><strong>Always plan a fallback channel.</strong> Not everyone has WhatsApp, and messages fail. Also note that WhatsApp requires approved message templates for business-initiated messages, so plan your wording early.</li>
+        <li><strong>Make the "no" easy.</strong> A guest who can say "just dinner" with one tap isn't annoyed, and the brand stays welcoming.</li>
+      </ol>
+      <p>If you want to see what fast follow-up looks like for a service business, read my article on <a href="speed-to-lead-gohighlevel.html">speed to lead and the GoHighLevel workflow I build</a>, or go back to the <a href="../#valle">Valle del Sol case study</a> on my portfolio.</p>
+    </div>
+    <div class="author">
+      <img src="../assets/gab.jpg" alt="Gabriel Rodriguez" onerror="this.src='../assets/logo.png'">
+      <div><b>Gabriel Rodriguez</b><p>GoHighLevel specialist based in the Philippines. I build websites, funnels, CRM pipelines and SMS, email and WhatsApp workflows for service businesses, and I write about what I learn on real builds. <a href="../#about">More about me →</a></p></div>
+    </div>
+    <div class="cta">
+      <h2>Want this built for your business?</h2>
+      <p>Book a free 20-minute call. We'll look at how your leads come in today and where they wait, and you'll get a fixed quote before any work starts.</p>
+      <div class="acts"><a class="btn" href="../#contact" data-pkg="an integration like Valle del Sol">Book a free call</a><a class="btn ghost" href="https://wa.me/639304969165?text=Hi%20Gabriel%2C%20I%20read%20your%20blog%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Message me on WhatsApp</a></div>
+    </div>
+    <div class="related"><span class="lbl">Read next</span>
+      <a class="post" href="speed-to-lead-gohighlevel.html"><span class="k">Lead response</span><h3>Speed to lead: why the first 5 minutes decide most enquiries, and the GoHighLevel workflow I build to win them</h3><p>What the research says about lead response time, and the GoHighLevel triggers, follow-ups, reply branching and fallbacks I build so no enquiry waits.</p><span class="more">Read article →</span></a>
+    </div>
+  </article>
+</main>
+<footer class="foot">
+  <div class="bwrap fr">
+    <a class="brand" href="../"><img src="../assets/logo.png" alt=""><span>Gabriel Rodriguez</span></a>
+    <span>GoHighLevel Specialist · Website Builder · Workflow Automation</span>
+    <span class="fl"><a href="./">Blog</a><a href="https://www.linkedin.com/in/gabriel-rodriguez-5285b2349/" target="_blank" rel="noopener">LinkedIn</a><a href="https://wa.me/639304969165?text=Hi%20Gabriel%2C%20I%20read%20your%20blog%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp</a></span>
+    <span>© 2026 Gabriel Rodriguez</span>
+  </div>
+</footer>
+<a class="wa-float on" href="https://wa.me/639304969165?text=Hi%20Gabriel%2C%20I%20read%20your%20blog%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Gabriel on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.4 1.8 1.7 3.2 3.5 3.8l1-1 2 .8v1.6c-3.5.4-7.2-3.3-6.8-6.8h1.6l.8 2z"/></svg><span>Chat on WhatsApp</span></a>
+</body>
+</html>

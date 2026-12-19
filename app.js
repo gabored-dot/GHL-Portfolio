@@ -1,6 +1,9 @@
 /* =========================================================
    GABRIEL RODRIGUEZ — PORTFOLIO
-   1. Project videos are plain <video> tags in index.html (files in videos/).
+   1. All page text lives in index.html (so Google and AI assistants can read it):
+      packages, FAQ, testimonials, experience, onboarding stages, layer descriptions,
+      lead-leak checklist and tools. Edit it there; this file only adds behaviour.
+      Project videos are plain <video> tags in index.html (files in videos/).
       A missing video shows the branded placeholder automatically.
    ========================================================= */
 /* 2. Hookups — all optional, leave '' until ready (see README):
@@ -11,10 +14,6 @@
       GA_ID       – Google Analytics 4 measurement ID, e.g. 'G-ABC123XYZ' (free)
       CLARITY_ID  – Microsoft Clarity project ID (free heatmaps + session recordings) */
 const CONFIG = { LEADS_URL: '', GHL_WEBHOOK: '', BOOKING_URL: '', GA_ID: '', CLARITY_ID: '' };
-/* 3. Client quotes. The testimonials section stays hidden until you add at least one. */
-const TESTIMONIALS = [
-  // { q: 'Gabriel rebuilt our follow-up and now every lead gets a reply in minutes.', n: 'Client name', r: 'Owner, Business name' }
-];
 const EMAILJS = { publicKey: 'DYt8cPRH3WNxMzAQW', service: 'service_6afy00u', template: 'template_2go9wkr' };
 
 (() => {
@@ -26,49 +25,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const cl = (v, a, b) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => cl((p - a) / (b - a), 0, 1);
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-/* ---------- content ---------- */
-const LAYERS = [
-  { tag:'Website', t:'Websites & landing pages', k:'web', h:218, d:'Pages that earn trust fast and make the next step obvious. Built in the GHL website builder and AI Studio, or hand-coded when a project needs it.', i:['GHL websites','Landing pages','AI Studio','HTML / CSS / JS'], seen:'VOLTERRA, Artic Aire, Concrete Cutting sites' },
-  { tag:'Funnel', t:'Funnels & forms', k:'fun', h:206, d:'Lead capture funnels and forms that drop every enquiry straight into the CRM.', i:['Multi-step funnels','Forms','Webhooks','Lead capture'], seen:'Service Business Funnel, Valle del Sol website forms' },
-  { tag:'Pipeline', t:'CRM pipelines', k:'pipe', h:196, d:'Pipelines shaped around how the business actually sells, with contacts, tags, tasks and the right user permissions.', i:['Pipelines & stages','Contacts & tags','Tasks','Permissions'], seen:'Valle del Sol opportunities, agency client onboarding' },
-  { tag:'Workflows', t:'Workflows: SMS & email', k:'flow', h:186, d:'Multi-step automations that follow up instantly, wait for the right moment and branch on replies. Tested and troubleshot before launch.', i:['SMS & email sequences','WhatsApp','Timing branches','Reply branching'], seen:'Valle del Sol “Flow A” tour invite' },
-  { tag:'Calendar', t:'Calendars & booking', k:'cal', h:177, d:'Calendars, appointment triggers and reminders, so booked calls actually happen.', i:['Calendars','Booking triggers','Reminders','Appointment workflows'], seen:'Automated Booking System (PearlCare)' },
-  { tag:'AI & integrations', t:'AI & integrations', k:'ai', h:168, d:'AI agents and third-party connections that fill the gaps between tools.', i:['AI agent setup','Make scenarios','Custom values & API keys','Claude · ChatGPT · Gemini'], seen:'Valle del Sol OpenTable sync, agency AI agent setup' }
-];
-const UI = { web:'website', fun:'funnel', pipe:'pipeline', flow:'workflow', cal:'calendar', ai:'ai' }; // images in assets/layers/
-const SOP = [
-  { t:'Sub-account setup', w:'A clean workspace with the right phone setup and business details.', i:['Prepare the sub-account and confirm the number supports SMS, MMS and calls','Turn on call transcripts','Enter business name, address, website and time zone','Load the agency snapshot','Add the client as a user with only the access they need: calendars, contacts, conversations, opportunities'] },
-  { t:'Lead workflow', w:'Every Facebook lead triggers the AI follow-up the moment it arrives.', i:['Open the new-lead trigger workflow','Point the Facebook lead form trigger at the client’s page and form','Check the workflow is published'] },
-  { t:'Phone settings', w:'The number is routed, recorded and ready for volume.', i:['Configure messaging settings and daily limits','Assign the number to the right team member','Turn on call recording and set call-connect options'] },
-  { t:'Pipeline permissions', w:'Clients can work the pipeline without breaking its structure.', i:['Restrict pipeline structure changes for client users','Log in as the client to verify the restriction'] },
-  { t:'AI agent setup', w:'The AI agent is connected, deployed and booking into the right calendar.', i:['Connect the AI agent platform to the GHL sub-account','Copy the API key and client ID into GHL custom values','Deploy the agent template to the new account','Connect the booking action to the consultation calendar'] },
-  { t:'Handoff', w:'Billing, notifications and sign-off, done before the kickoff call.', i:['Set billing and rebilling for phone and email','Set the client’s new-lead notification','Update the project board and confirm completion before the call'] }
-];
-const SVC = [
-  { t:'GoHighLevel setup', d:'Full account builds, CRM configuration, custom fields, tags and workflow setup.', i:['Sub-accounts','Custom fields','Tags','Snapshots'], ic:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>' },
-  { t:'Funnel design', d:'Landing pages and multi-step funnels that move visitors toward booking.', i:['Landing pages','Forms','Multi-step'], ic:'<path d="M3 4h18l-7 8v6l-4 2v-8z"/>' },
-  { t:'Workflow automation', d:'Follow-ups, SMS and email sequences and reminders that run on their own.', i:['SMS','Email','WhatsApp','Reminders'], ic:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 014 4v5.5"/>' },
-  { t:'Website builds', d:'GoHighLevel and hand-coded websites built for speed and conversion.', i:['GHL sites','AI Studio','Hand-coded'], ic:'<rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 9h18"/>' },
-  { t:'CRM pipelines', d:'Sales pipelines structured around how the business actually closes deals.', i:['Stages','Opportunities','Permissions'], ic:'<path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v5h-4z"/>' },
-  { t:'AI & integrations', d:'AI agent setup, qualification and routing, plus Make integrations between your tools.', i:['AI agents','Make','APIs'], ic:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="3"/>' }
-];
-const TL = [
-  { d:'2026 – Present', t:'GoHighLevel Specialist / Virtual Assistant', o:'Freelance, part-time', g:1, p:'Websites, landing pages, funnels and forms for HVAC, fitness and coaching, dental and legal services. CRM pipelines and multi-step SMS and email workflows, tested and troubleshot.' },
-  { d:'Team project', t:'Junior Web Developer', o:'Valle del Sol, Los Cabos', g:1, p:'Website, Make integration and GoHighLevel automation linking restaurant reservations to real estate tours.' },
-  { d:'Agency SOP', t:'GHL client onboarding', o:'Roofing marketing agency', g:1, p:'New client sub-accounts taken from blank to a live AI lead-response system before kickoff.' },
-  { d:'2026', t:'Outbound Caller / VA Contractor', o:'Brooks Pest Solutions', p:'US customer calls about service balances, objection handling, and payment links by text using Genesys.' },
-  { d:'2026', t:'Intern Data Encoder', o:'Clear Source', p:'Encoded and reviewed FamilySearch data to detailed SOPs.' },
-  { d:'2025 – Present', t:'Freelance Math Tutor', o:'Private & online', p:'One-on-one tutoring from elementary to college level.' },
-  { d:'2022 – 2024', t:'Missionary · District Leader', o:'The Church of Jesus Christ of Latter-day Saints', p:'Nine months as District Leader; trained two missionaries.' }
-];
-const SHOTS = [
-  ['assets/vds-1.jpg','Website form workflows','Newsletter, webhook and events-team hand-offs, each its own workflow'],
-  ['assets/vds-2.jpg','Make scenario','OpenTable reservations to GoHighLevel, location ID blurred'],
-  ['assets/vds-3.jpg','Flow A, zoomed','Timing branches, WhatsApp replies, tagging and email fallback'],
-  ['assets/vds-4.jpg','Flow A, full view','Every path and fallback the automation covers'],
-  ['assets/vds-5.jpg','Campaign workflows','All published, with enrolment counts']
-];
 
 /* ---------- video slots ----------
    Every .scr holds a <video src="videos/..."> written in index.html. A branded placeholder sits underneath
@@ -105,46 +61,28 @@ $$('video').forEach(v => { if (!v.closest('.scr.failed')) vio.observe(v); });
   iio.observe(box);
 })();
 
-/* ---------- render ---------- */
-$('#iso').innerHTML = LAYERS.map((l, i) => `<div class="slab" style="--h:${l.h}"><img class="u-img" src="assets/layers/${UI[l.k]}.webp" alt="" decoding="async"><span class="anc"></span></div>`).join('');
-$('#tags').innerHTML = LAYERS.map((l, i) => `<div class="tag"><b>0${i + 1}</b>${l.tag}</div>`).join('');
-$('#shots').innerHTML = SHOTS.map(s => `<figure class="shot" data-img="${s[0]}" data-cap="${esc(s[1] + ' · ' + s[2])}"><img src="${s[0]}" alt="${esc(s[1])}" loading="lazy"><figcaption><b>${esc(s[1])}</b> · ${esc(s[2])}</figcaption></figure>`).join('');
-const WORK = $$('#helix .hc').map(c => ({ k: c.dataset.k || '', d: c.dataset.d || '', t: $('.cap', c).textContent, url: $('.scr', c).dataset.url || '',
+/* ---------- build the 3D stack from the layer text in index.html ---------- */
+const LAYERS = $$('#info .li');
+LAYERS.forEach((l, i) => l.insertAdjacentHTML('beforeend', `<div class="dots">${LAYERS.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</div>`));
+$('#iso').innerHTML = LAYERS.map(l => `<div class="slab" style="--h:${l.dataset.h}"><img class="u-img" src="assets/layers/${l.dataset.ui}.webp" alt="" decoding="async"><span class="anc"></span></div>`).join('');
+$('#tags').innerHTML = LAYERS.map((l, i) => `<div class="tag"><b>0${i + 1}</b>${esc(l.dataset.tag)}</div>`).join('');
+const WORK = $$('#helix .hc').map(c => ({ k: c.dataset.k || '', d: ($('.hd', c) || {}).textContent || '', t: $('.cap', c).textContent, url: $('.scr', c).dataset.url || '',
   links: (c.dataset.links || '').split(';').map(x => x.split('|')).filter(x => x.length === 2 && x[1].trim()) }));
 $('#spTot').textContent = String(WORK.length).padStart(2, '0');
-const TOOLS = ['GoHighLevel','Make','Supabase','Cloudflare Workers','Google Apps Script','GitHub','WhatsApp','OpenTable API','Canva','Claude','ChatGPT','Gemini'];
-$('#tools').innerHTML = [...TOOLS, ...TOOLS].map(t => `<span>${esc(t)}</span>`).join('');
-const PKG = [
-  { t:'GHL Launch', f:'For businesses new to GoHighLevel, or starting fresh.', i:['Sub-account setup','Website or landing page','Lead form straight into your CRM','Pipeline with clear stages','Instant SMS / email reply to new leads','Booking calendar with reminders'], c:'Talk about GHL Launch' },
-  { t:'Lead Response System', tag:'Best for busy owners', f:'For businesses getting leads but losing them to slow follow-up.', i:['Everything in GHL Launch','Multi-step follow-up: SMS, email, WhatsApp','Reply branching and tagging','AI agent or Make integration where it helps','Team alerts the moment a lead replies','Every path tested before launch'], c:'Talk about Lead Response' },
-  { t:'Monthly Support', f:'For businesses already on GoHighLevel.', i:['Workflow fixes and troubleshooting','New funnels, pages and campaigns','Pipeline and automation updates','A monthly look at what’s working','Replies within 24 hours, Mon–Sat'], c:'Talk about Monthly Support' }
-];
-$('#pk').innerHTML = PKG.map((k, n) => `<article class="pkc${k.tag ? ' hot' : ''} rv">${k.tag ? `<span class="pt">${esc(k.tag)}</span>` : ''}<h3>${esc(k.t)}</h3><p>${esc(k.f)}</p><ul>${k.i.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="pq">Fixed quote after a free call</div><a class="btn${k.tag ? '' : ' ghost'} full" href="#contact" data-pkg="${esc(k.t)}">${esc(k.c)}</a></article>`).join('')
-  + `<p class="pk-more">Need something GoHighLevel can't do, like an ordering system or RSVP site? <a href="#contact" data-pkg="Custom build">Ask about a custom build →</a></p>`;
-const LEAK = ['New enquiries get a reply within 5 minutes, even after hours','Leads from every source (website, Facebook, calls) land in one CRM','You can see every lead’s stage in a pipeline','Leads who don’t reply get automatic follow-ups for at least a week','Customers can book a call or appointment online','Booked appointments get automatic reminders','Missed calls get an automatic text back','Your team is alerted the moment a lead replies','Past customers get review requests automatically','You know which source each lead came from'];
-$('#lkl').innerHTML = LEAK.map((x, i) => `<li><label><input type="checkbox" data-i="${i}"><span>${esc(x)}</span></label></li>`).join('');
-const FAQ = [
-  ['Do you work in my time zone?','I’m based in the Philippines and reply within 24 hours, Monday to Saturday. Calls can be scheduled at a time that suits you, and you can message me on WhatsApp.'],
-  ['How do you get into my GoHighLevel account?','You add me as a user on your sub-account with only the permissions the work needs. You never share your password, and you can remove my access at any time.'],
-  ['Can you work inside my existing account?','Yes. I can fix and extend what you already have, or set up a clean new sub-account if that’s simpler.'],
-  ['What do you need from me to start?','Access to GoHighLevel, your logo and brand colours, how you handle leads today, and any copy or photos you already have. I send a short checklist after our call.'],
-  ['How is pricing worked out?','After the free call I send a fixed quote based on the scope. You approve it before any work starts, so there are no surprises.'],
-  ['What happens if something breaks after launch?','I test every path before go-live. After launch I can fix issues and keep improving the system through Monthly Support.'],
-  ['I’m not on GoHighLevel. Can you still help?','Yes, with websites and custom apps like ordering or RSVP systems. If GoHighLevel would help your business, I’ll explain why on the call.']
-];
-$('#qa').innerHTML = FAQ.map(q => `<details><summary>${esc(q[0])}<i></i></summary><p>${esc(q[1])}</p></details>`).join('');
-if (TESTIMONIALS.length) { $('#testimonials').hidden = false; $('#tm').innerHTML = TESTIMONIALS.map(t => `<figure class="tmc rv"><blockquote>“${esc(t.q)}”</blockquote><figcaption><b>${esc(t.n)}</b>${esc(t.r)}</figcaption></figure>`).join(''); }
+const tl = $('#tools'); tl.insertAdjacentHTML('beforeend', tl.innerHTML.replace(/<span>/g, '<span aria-hidden="true">')); // second copy for the endless marquee
 if (CONFIG.BOOKING_URL) $('#book').innerHTML = `<div class="bk"><b>Prefer to pick a time?</b><iframe src="${esc(CONFIG.BOOKING_URL)}" title="Book a free call" loading="lazy"></iframe></div>`;
 if (CONFIG.LEADS_URL || CONFIG.GHL_WEBHOOK) $('#liveNote').hidden = false;
-$('#tl').innerHTML = TL.map(t => `<div class="${t.g ? 'ghl' : ''}"><small>${esc(t.d)}</small><b>${esc(t.t)}</b><span>${esc(t.o)}</span>${t.g ? `<p>${esc(t.p)}</p>` : ''}</div>`).join('');
 
-/* ---------- narration ---------- */
-$$('.narr').forEach(n => {
-  n.innerHTML = n.dataset.n.split('|').map(line => line.replace(/\*(.+?)\*|([^*]+)/g, (m, em, plain) => {
-    const words = (em || plain).trim().split(/\s+/).map(w => `<span class="w">${esc(w)}</span>`).join(' ');
-    return em ? ` <em>${words}</em>` : words;
-  })).join('<br>');
+/* ---------- narration: wrap each word of the text in index.html ---------- */
+const wrapWords = node => [...node.childNodes].forEach(c => {
+  if (c.nodeType === 1) return wrapWords(c);
+  if (c.nodeType !== 3 || !c.textContent.trim()) return;
+  const f = document.createDocumentFragment();
+  c.textContent.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)) return f.append(p);
+    const w = document.createElement('span'); w.className = 'w'; w.textContent = p; f.append(w); });
+  c.replaceWith(f);
 });
+$$('.narr').forEach(wrapWords);
 
 /* ---------- typing ---------- */
 const TW = ['Specialist','Workflow Builder','CRM Systems','Funnel Builder','Website Builder'];
@@ -155,14 +93,14 @@ const type = () => { const w = TW[wi]; ci += del ? -1 : 1; $('#type').textConten
   setTimeout(type, del ? 40 : 75); };
 if (!RM) setTimeout(type, 2200);
 
-/* ---------- SOP ---------- */
-let sopI = 0;
-$('#sopNav').innerHTML = SOP.map((s, i) => `<button type="button" aria-controls="sopPanel"><i>${i + 1}</i><span>${esc(s.t)}</span></button>`).join('');
+/* ---------- SOP (stages are written in index.html) ---------- */
+const SOP = $$('#sopPanel .sop-st');
+$('#sopNav').innerHTML = SOP.map((st, i) => `<button type="button" aria-controls="sopPanel"><i>${i + 1}</i><span>${esc($('h3', st).textContent)}</span></button>`).join('');
 const sopBtns = $$('#sopNav button');
-const showSop = i => { sopI = i; const s = SOP[i];
+const showSop = i => {
   sopBtns.forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('done', j < i); b.setAttribute('aria-pressed', j === i); });
-  $('#sopBar').style.width = ((i + 1) / SOP.length * 100) + '%';
-  $('#sopPanel').innerHTML = `<span class="lbl">Stage ${i + 1} of ${SOP.length}</span><h3>${esc(s.t)}</h3><p class="why">${esc(s.w)}</p><ul class="chk">${s.i.map((x, k) => `<li style="animation-delay:${k * .07}s">${esc(x)}</li>`).join('')}</ul>`; };
+  SOP.forEach((st, j) => st.classList.toggle('on', j === i));
+  $('#sopBar').style.width = ((i + 1) / SOP.length * 100) + '%'; };
 sopBtns.forEach((b, i) => b.addEventListener('click', () => showSop(i)));
 showSop(0);
 
@@ -201,9 +139,10 @@ document.addEventListener('click', e => {
   else if (a.id === 'leakCta') track('leak_check_cta', { score: $$('#lkl input:checked').length });
   else if (href === '#contact') track('book_call_click', { label: a.textContent.trim() });
   else if (/^https?:/.test(href)) track('outbound_click', { url: href });
+  else if (href.startsWith('blog/')) track('blog_click', { url: href });
 });
 const seen = new Set(), sio = new IntersectionObserver(es => es.forEach(e => { const id = e.target.id; if (e.isIntersecting && !seen.has(id)) { seen.add(id); track('section_view', { section: id }); } }), { threshold: .4 });
-['volterra','valle','onboarding','systems','work','videos','services','leak','about','faq','contact'].forEach(id => { const el = document.getElementById(id); if (el) sio.observe(el); });
+['volterra','valle','onboarding','systems','work','videos','services','leak','about','blog','faq','contact'].forEach(id => { const el = document.getElementById(id); if (el) sio.observe(el); });
 
 /* ---------- contact form ---------- */
 $$('#need button').forEach(b => b.addEventListener('click', () => { b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); }));
@@ -239,12 +178,12 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-pkg]
 /* ---------- lead leak check ---------- */
 const ringFg = $('#ringFg'), CIRC = 2 * Math.PI * 52; ringFg.style.strokeDasharray = CIRC; ringFg.style.strokeDashoffset = CIRC;
 const leakUpdate = () => { const boxes = $$('#lkl input'), n = boxes.filter(b => b.checked).length;
-  $('#scoreN').textContent = n; ringFg.style.strokeDashoffset = CIRC * (1 - n / LEAK.length);
+  $('#scoreN').textContent = n; ringFg.style.strokeDashoffset = CIRC * (1 - n / boxes.length);
   const [t, p] = n === 0 ? ['Start ticking', 'Your score updates as you go.'] : n <= 4 ? ['Big leaks', 'Most of your leads are likely going cold before anyone replies.'] : n <= 7 ? ['Some leaks', 'You have the basics. A few automations would stop the rest of the drop-off.'] : n <= 9 ? ['Almost airtight', 'One or two gaps left. These are usually quick fixes.'] : ['Airtight', 'Nice work. I can help you scale it to more channels.'];
-  $('#scoreT').textContent = `${n}/10 · ${t}`; $('#scoreP').textContent = p; };
+  $('#scoreT').textContent = `${n}/${boxes.length} · ${t}`; $('#scoreP').textContent = p; };
 $('#lkl').addEventListener('change', leakUpdate);
-$('#leakCta').addEventListener('click', () => { const miss = $$('#lkl input').filter(b => !b.checked).map(b => '- ' + LEAK[b.dataset.i]);
-  msgBox.value = `Hi Gabriel, I scored ${$$('#lkl input:checked').length}/10 on your lead leak check.` + (miss.length ? `\nGaps I want to fix:\n${miss.join('\n')}` : ''); });
+$('#leakCta').addEventListener('click', () => { const miss = $$('#lkl input').filter(b => !b.checked).map(b => '- ' + b.nextElementSibling.textContent);
+  msgBox.value = `Hi Gabriel, I scored ${$$('#lkl input:checked').length}/${$$('#lkl input').length} on your lead leak check.` + (miss.length ? `\nGaps I want to fix:\n${miss.join('\n')}` : ''); });
 
 /* ---------- copy link to a case study ---------- */
 $$('.cs-head').forEach(h => { const id = h.closest('section').id, b = document.createElement('button'); b.type = 'button'; b.className = 'share'; b.textContent = 'Copy link to this case study';
@@ -263,11 +202,10 @@ addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.
 const setInfo = a => { if (a === lastA) return; lastA = a;
   slabs.forEach((s, i) => s.classList.toggle('on', i === a));
   if (a < 0) { info.classList.remove('on'); return; }
-  const l = LAYERS[a];
-  info.innerHTML = `<div class="n">Layer 0${a + 1} of 0${N}</div><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p><ul>${l.i.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="seen">Seen in: <b>${esc(l.seen)}</b></div><div class="dots">${LAYERS.map((_, j) => `<i class="${j === a ? 'on' : ''}"></i>`).join('')}</div>`;
+  LAYERS.forEach((l, j) => l.classList.toggle('on', j === a));
   info.classList.add('on'); };
 const sm = { ex: 0, x: 68, y: 56 };
-const navLinks = $$('#navl a'), secs = navLinks.map(a => $(a.getAttribute('href')));
+const navLinks = $$('#navl a[href^="#"]'), secs = navLinks.map(a => $(a.getAttribute('href')));
 const narrs = $$('.narr');
 const spiral = $('#work'), hcs = $$('.hc'), hcv = hcs.map(c => $('video', c)); let spCur = -1, spLive = false;
 const prog = $('#prog'), nav = $('#nav'), waf = $('#waf'), skip = $('#skip'), spInfo = $('#spInfo'), spNum = $('#spNum');
