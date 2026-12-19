@@ -498,3 +498,4 @@ html{background:var(--bg)}
 .post p{color:var(--mut);font-size:15px;margin:0}
 .post .more{margin-top:auto;font-weight:500;font-size:14.5px}
 .tm-link{color:inherit;text-decoration:none;border-bottom:1px solid #2cc3ae66;transition:color .2s,border-color .2s}.tm-link:hover{color:var(--teal);border-color:var(--teal)}
+img.tav{object-fit:cover;padding:0;border:2px solid #2cc3ae66}
